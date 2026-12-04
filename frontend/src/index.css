@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  --fh-bg: #050811;
+  --fh-surface: #0b1325;
+  --fh-surface-alt: #101b33;
+  --fh-card: rgba(17, 28, 51, 0.82);
+  --fh-card-solid: #111c33;
+  --fh-border: rgba(212, 175, 99, 0.22);
+  --fh-border-subtle: rgba(148, 163, 184, 0.16);
+  --fh-text: #f5f2ea;
+  --fh-muted: #a6b4cc;
+  --fh-gold: #d4af63;
+  --fh-cyan: #22d3ee;
+  --fh-emerald: #10b981;
+}
+
+html.light {
+  --fh-bg: #f5f2ea;
+  --fh-surface: #fbf9f4;
+  --fh-surface-alt: #ece6d8;
+  --fh-card: rgba(255, 253, 248, 0.92);
+  --fh-card-solid: #fffdf8;
+  --fh-border: #d5c7aa;
+  --fh-border-subtle: rgba(43, 33, 24, 0.12);
+  --fh-text: #101828;
+  --fh-muted: #525f75;
+  --fh-gold: #9a7128;
+  --fh-cyan: #0e7490;
+  --fh-emerald: #047857;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--fh-bg);
+    color: var(--fh-text);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 12% 0%, rgba(34, 211, 238, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 45% at 88% 8%, rgba(212, 175, 99, 0.09) 0%, transparent 58%),
+      radial-gradient(ellipse 65% 55% at 50% 100%, rgba(16, 185, 129, 0.07) 0%, transparent 60%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.light body {
+    background-image:
+      radial-gradient(ellipse 65% 45% at 15% 5%, rgba(212, 175, 99, 0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 40% at 85% 10%, rgba(14, 116, 144, 0.06) 0%, transparent 50%);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fh-cyan);
+    outline-offset: 3px;
+  }
+}
+
+/* Future Heritage Surfaces */
+.fh-panel {
+  background: var(--fh-card);
+  border: 1px solid var(--fh-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 50px -20px rgba(3, 7, 18, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.fh-card {
+  background: var(--fh-surface);
+  border: 1px solid var(--fh-border-subtle);
+  border-radius: 1rem;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fh-card:hover {
+  border-color: var(--fh-border);
+}
+
+.museum-plaque {
+  background: var(--fh-card);
+  border: 1px solid var(--fh-border);
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.museum-frame {
+  background: var(--fh-card);
+  border: 1px solid var(--fh-border);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px -18px rgba(3, 7, 18, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.gallery-card {
+  background: var(--fh-surface);
+  border: 1px solid var(--fh-border-subtle);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 42px -18px rgba(3, 7, 18, 0.45);
+}
+
+.fh-input {
+  background: var(--fh-surface-alt);
+  border: 1px solid var(--fh-border-subtle);
+  color: var(--fh-text);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fh-input:focus {
+  border-color: var(--fh-cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  outline: none;
+}
+
+/* Subtle architectural grid background utility */
+.fh-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Smooth Room Transition */
+@keyframes roomEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.room-transition {
+  animation: roomEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility modes controlled by AccessibilityContext */
+.a11y-large-text {
+  font-size: 115%;
+}
+
+.a11y-dyslexia-spacing {
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+  line-height: 1.75;
+}
+
+.a11y-high-contrast,
+.a11y-high-contrast body {
+  --fh-bg: #000000;
+  --fh-surface: #000000;
+  --fh-surface-alt: #0a0a0a;
+  --fh-card: #000000;
+  --fh-border: #ffffff;
+  --fh-border-subtle: #ffffff;
+  --fh-text: #ffffff;
+  --fh-muted: #e5e7eb;
+  --fh-gold: #ffd700;
+  --fh-cyan: #00ffff;
+  --fh-emerald: #00ff88;
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+.a11y-high-contrast .gallery-card,
+.a11y-high-contrast .museum-plaque,
+.a11y-high-contrast .museum-frame,
+.a11y-high-contrast .fh-panel,
+.a11y-high-contrast .fh-card {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+  border-width: 2px !important;
+}
+
+.a11y-reduced-motion *,
+.a11y-reduced-motion *::before,
+.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#22D3EE] focus:text-[#050811] focus:font-bold focus:shadow-lg;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

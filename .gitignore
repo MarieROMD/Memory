@@ -1,0 +1,23 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Archives & Databases
+*.zip
+*.db
+*.sqlite3
+
+# Python & Node safety net (also covered in backend/.gitignore & frontend/.gitignore)
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/

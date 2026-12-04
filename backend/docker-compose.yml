@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: humanity2046-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-humanity}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-humanity2046}
+      POSTGRES_DB: ${POSTGRES_DB:-humanity2046}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-humanity} -d ${POSTGRES_DB:-humanity2046}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: humanity2046-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: ${APP_NAME:-HUMANITY 2046 Backend}
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-humanity}:${POSTGRES_PASSWORD:-humanity2046}@db:5432/${POSTGRES_DB:-humanity2046}
+      AUTO_SEED: ${AUTO_SEED:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:3000","http://localhost:5173"]}
+      AI_PROVIDER: ${AI_PROVIDER:-local_fallback}
+      AI_FALLBACK_ON_ERROR: ${AI_FALLBACK_ON_ERROR:-true}
+      EXTERNAL_AI_BASE_URL: ${EXTERNAL_AI_BASE_URL:-https://api.openai.com/v1}
+      EXTERNAL_AI_API_KEY: ${EXTERNAL_AI_API_KEY:-}
+      EXTERNAL_AI_MODEL: ${EXTERNAL_AI_MODEL:-gpt-4o-mini}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
